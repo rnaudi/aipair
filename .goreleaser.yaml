@@ -1,0 +1,42 @@
+version: 2
+
+builds:
+  - main: ./cmd/aipair
+    binary: aipair
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.Version={{.Version}}
+
+archives:
+  - format: tar.gz
+    name_template: "aipair-{{ .Os }}-{{ .Arch }}"
+
+checksum:
+  name_template: checksums.txt
+
+release:
+  github:
+    owner: rnaudi
+    name: aipair
+
+changelog:
+  use: github-native
+
+brews:
+  - repository:
+      owner: rnaudi
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
+    directory: Formula
+    homepage: "https://github.com/rnaudi/aipair"
+    description: "Multiplayer AI coding sessions"
+    license: "MIT"
+    test: |
+      system "#{bin}/aipair", "--version"

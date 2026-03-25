@@ -1,0 +1,11 @@
+/aipair
+/claude-with-me
+*.exe
+coverage.out
+dist/
+design.md
+business.md
+plan.md
+AGENTS.md
+todos.md
+.DS_Store
